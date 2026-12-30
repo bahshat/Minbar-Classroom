@@ -1,28 +1,48 @@
-MINBAR CLASSROOM — QUICK START
+# Minbar Classroom
 
-1. Extract the ZIP folder.
-2. Start the local server:
-   - macOS: double-click "Start Minbar.command" (if blocked, right-click > Open).
-   - Windows: double-click "Start Minbar.bat".
-   - Or run: python3 -m http.server 8000
-3. Open Google Chrome and visit:
-   http://localhost:8000/minbar_classroom.html
-4. Allow microphone access ONCE for localhost. Chrome remembers the permission for this origin. Avoid opening the HTML as file:// because browser permission persistence is inconsistent there.
-5. Add your Gemini API key in Settings. Model: gemini-3.5-flash-lite.
+A three-file, browser-based teaching app with a dark slate / emerald classroom layout.
 
-LOCAL STORAGE
-- Saved lessons, dictionary cache and notes stay in this browser's IndexedDB on this computer.
-- API key is stored in this browser's localStorage. Do not use a personal key on a public/shared PC.
-- The trilingual Urdu–Roman Urdu–English high-confidence lexicon downloads on first online launch and is cached locally for later use.
-- TTS uses the browser/OS speechSynthesis voices. Urdu voice availability depends on installed Chrome/OS voices; if no Urdu voice is installed, the Urdu read-aloud button may be silent or use a fallback voice.
-- Speech recognition is a separate browser feature and may require an internet connection. TTS itself uses the browser's built-in speech engine.
+## Files
 
-DICTIONARY DATA NOTES
-The app uses the high-confidence tier of Moiz Rauf & Sebastian Pado's Urdu–Roman Urdu–English trilingual lexicon. The published repository describes 5,916 terms overall and includes a separate 1,000-pair human-annotated gold set. The lexicon is computationally generated, so treat it as a fast lookup aid, not an authoritative scholarly dictionary.
+- `index.html` — semantic page structure and controls.
+- `styles.css` — all visual styling, responsive two-column TV layout, and fonts.
+- `app.js` — 194-entry built-in offline dictionary, speech recognition, Gemini fallback, local cache, daily quota estimate, concept history, TTS, and keyboard shortcuts.
 
-A separate Roman Urdu dictionary by Smat26 has Roman Urdu headwords with English glosses. It is not a corpus of full Roman Urdu explanatory paragraphs. Likewise, Urdu Lughat is a Wiktionary-derived Urdu dictionary, not a ready-made Roman Urdu explanation dataset. The app therefore does not invent a local Roman Urdu explanation when the dataset lacks one; it clearly labels the limitation. AI is used only after a local word lookup misses.
+## Run locally
 
-EXTERNAL LINKS / SOURCES
-- Trilingual lexicon: https://github.com/MoizRauf/Urdu--Roman-Urdu--English--Dictionary
-- Roman Urdu dictionary: https://github.com/Smat26/Roman-Urdu-Dataset
-- Urdu Lughat: https://lughat.danixsoft.com/
+Microphone permissions are most reliable on `localhost` (rather than opening the HTML file directly).
+
+**macOS / Linux**
+
+```bash
+python3 -m http.server 8000
+```
+
+**Windows**
+
+```bat
+py -m http.server 8000
+```
+
+Then open <http://localhost:8000> in Chrome.
+
+## Gemini setup
+
+Open Settings (⚙), paste a Gemini API key, and save it. The app calls `gemini-3.5-flash-lite` only when a term is absent from both the built-in dictionary and the local AI-result cache. The key and AI cache remain in this browser's `localStorage`.
+
+## Offline-first dictionary
+
+The built-in dictionary contains 194 common Islamic Studies, Quranic, ethical, and everyday concepts. Lookup checks English, Roman Urdu, Urdu script, and vocalized-script aliases before using Gemini. Built-in and cached hits use zero API requests. Roman Urdu explanations are included with each built-in entry.
+
+The vocalized forms are a learning aid, not a substitute for a qualified Arabic/Urdu language review. Full harakaat can be context-dependent, and speech recognition can mishear similar letters. The app only applies its limited س/ص, ق/ك, ز/ذ, ت/ط correction when the corrected spelling matches a built-in entry.
+
+## Daily quota tracker
+
+The app keeps a date-keyed local estimate in `localStorage`, with a default allowance of 1,500 requests/day. It counts each Gemini request attempt and estimates input/output tokens from text length. This is **not Google's live quota balance** and does not guarantee that the account's actual quota is 1,500; actual limits depend on the Google AI account, project, model availability, and current rate limits. Use Settings → Reset Counter to reset the local estimate manually.
+
+## Browser notes
+
+- Speech recognition works best in Chrome and may require an internet connection depending on browser implementation.
+- Pronunciation uses browser-native speech synthesis; available Urdu voices depend on the operating system and browser.
+- The Indo-Pak-style Harakaat display requests the Amiri Quran font from Google Fonts, with local font-family fallbacks. Noto Nastaliq Urdu is used for Urdu script.
+- No images are generated or embedded; the removed visual learning panel is not part of this build.

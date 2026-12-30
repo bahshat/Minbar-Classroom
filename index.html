@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>Minbar Classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Minbar Classroom home">
+        <span class="brand-mark" aria-hidden="true">م</span>
+        <span><strong>MINBAR</strong><small>CLASSROOM</small></span>
+      </a>
+      <form class="search-form" id="searchForm" role="search">
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Search English, Urdu or Roman Urdu…" aria-label="Search a word">
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <span class="live-status"><i></i><span id="statusText">Classroom ready</span></span>
+        <span class="quota-badge" id="quotaBadge" title="Estimated local request balance">Quota: 1,500 / 1,500 left</span>
+        <button class="icon-button" id="settingsButton" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <nav class="concept-strip" id="conceptBar" aria-label="Recent concepts">
+      <span class="strip-empty">Your searched and spoken concepts will appear here.</span>
+    </nav>
+
+    <main class="stage" aria-live="polite">
+      <section class="panel roman-panel" aria-labelledby="romanHeading">
+        <div class="panel-top left-controls">
+          <span class="panel-label" id="romanHeading">ROMAN SCRIPT & EXPLANATION</span>
+          <div class="mic-group">
+            <button class="voice-btn en" id="micEnglish" title="English speech · shortcut 3">🎙 English <kbd>3</kbd></button>
+            <button class="voice-btn roman-voice" id="micRoman" title="Roman Urdu / Hinglish · shortcut 2">🎙 Roman <kbd>2</kbd></button>
+          </div>
+        </div>
+        <div class="panel-content ltr-content">
+          <div class="eyebrow">ROMAN URDU / TRANSLITERATION</div>
+          <h1 class="roman-word" id="romanWord">Minbar Classroom</h1>
+          <div class="eyebrow explanation-heading">SIMPLE ROMAN URDU EXPLANATION</div>
+          <ul class="explanation-list" id="explanationList">
+            <li>English, Urdu ya Roman Urdu mein koi lafz search karein.</li>
+            <li>Local dictionary pehle check hogi; AI sirf zaroorat par chalega.</li>
+          </ul>
+          <button class="tts-button" id="speakButton" type="button">🔊 Sunayein</button>
+          <p class="source-tag" id="sourceTag">Ready · Local dictionary first</p>
+        </div>
+      </section>
+
+      <section class="panel urdu-panel" aria-labelledby="urduHeading">
+        <div class="panel-top right-controls">
+          <span class="panel-label" id="urduHeading">URDU & INDO-PAK SCRIPT</span>
+          <div class="mic-group">
+            <button class="voice-btn ur" id="micUrdu" title="Urdu speech · shortcut 2">🎙 Urdu <kbd>2</kbd></button>
+            <button class="voice-btn ar" id="micArabic" title="Arabic speech · shortcut 1">🎙 Arabic <kbd>1</kbd></button>
+          </div>
+        </div>
+        <div class="urdu-content">
+          <div class="urdu-section">
+            <span class="eyebrow">URDU WORD</span>
+            <div class="urdu-word" id="urduWord" lang="ur" dir="rtl">منبر</div>
+          </div>
+          <div class="urdu-section harakaat-section">
+            <span class="eyebrow">WORD WITH FULL HARAKAAT</span>
+            <div class="harakaat-word" id="harakaatWord" lang="ar" dir="rtl">مِنْبَرٌ</div>
+          </div>
+          <div class="urdu-section english-section">
+            <span class="eyebrow">ENGLISH MEANING</span>
+            <div class="english-word" id="englishWord">Platform / pulpit</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="navigation-bar">
+      <span id="historyCount">0 concepts</span>
+      <div class="nav-buttons">
+        <button class="btn" id="previousButton" disabled>← Previous</button>
+        <span id="positionLabel">0 / 0</span>
+        <button class="btn primary" id="nextButton" disabled>Next →</button>
+      </div>
+      <span class="keyboard-hint">← → navigate · 1 Arabic · 2 Urdu/Roman · 3 English</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-heading">
+        <div><span class="eyebrow">CLASSROOM PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div>
+        <button class="icon-button close-button" id="closeSettings" aria-label="Close settings">×</button>
+      </div>
+      <section class="settings-section">
+        <h3>API Setup</h3>
+        <label for="apiKeyInput">Gemini API Key</label>
+        <div class="key-row"><input id="apiKeyInput" type="password" placeholder="Paste your Gemini API key" autocomplete="off"><button class="btn primary" id="saveApiKey">Save key</button></div>
+        <p class="helper-text">Stored only in this browser's localStorage. Model: <code>gemini-3.5-flash-lite</code>.</p>
+      </section>
+      <section class="settings-section settings-inline">
+        <div><h3>Full Screen</h3><p class="helper-text">Use the full display for classroom screens.</p></div>
+        <button class="btn" id="fullscreenToggle" aria-pressed="false">Enter full screen</button>
+      </section>
+      <section class="settings-section">
+        <div class="usage-heading"><div><h3>Daily API Quota & Token Usage</h3><p class="helper-text">Local estimate only; Google does not provide a live balance through this app.</p></div><button class="btn danger" id="resetQuota">Reset Counter</button></div>
+        <div class="quota-large" id="quotaDetail">1,500 requests remaining</div>
+        <div class="quota-track"><span id="quotaProgress"></span></div>
+        <div class="usage-grid">
+          <div><span>Requests used</span><strong id="requestsUsed">0</strong></div>
+          <div><span>Requests left</span><strong id="requestsLeft">1,500</strong></div>
+          <div><span>Estimated input tokens</span><strong id="inputTokens">0</strong></div>
+          <div><span>Estimated output tokens</span><strong id="outputTokens">0</strong></div>
+          <div><span>Total estimated tokens</span><strong id="totalTokens">0</strong></div>
+          <div><span>Quota date</span><strong id="quotaDate">—</strong></div>
+        </div>
+      </section>
+      <section class="settings-section settings-inline clear-row">
+        <div><h3>Clear History</h3><p class="helper-text">Remove this session's concept history and cached AI word entries.</p></div>
+        <button class="btn danger" id="clearHistory">Clear history</button>
+      </section>
+    </section>
+  </div>
+</body>
+</html>
